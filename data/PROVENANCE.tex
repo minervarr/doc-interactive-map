@@ -1,0 +1,321 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Data provenance}\label{data-provenance}
+
+Pinned snapshot for the Equal Earth Atlas. Raw files under \texttt{data/raw/} are
+sources of truth: never edit, never regenerate in place. Refresh is an
+explicit step; the app never touches the network.
+
+Snapshot date: \textbf{2026-11-20}\\
+World Bank API \texttt{lastupdated}: \textbf{2026-11-11}
+
+\subsection{1. Geometry --- Natural Earth}\label{1-geometry--natural-earth}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+& \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dataset & \texttt{ne\_110m\_admin\_0\_countries} \\
+Publisher & Natural Earth (naturalearthdata.com) \\
+Version & v5.1.2 \\
+Tag commit & \texttt{f1890d9f152c896d250a77557a5751a93d494776} \\
+URL & \texttt{https://raw.githubusercontent.com/nvkelso/natural-earth-vector/f1890d9f152c896d250a77557a5751a93d494776/geojson/ne\_110m\_admin\_0\_countries.geojson} \\
+Licence & Public domain \\
+Size & 838,726 bytes \\
+SHA-256 & \texttt{6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f} \\
+Contents & 177 features, 289 rings, 10,654 vertices \\
+CRS & OGC:CRS84 (lon/lat, WGS84) \\
+\end{longtable}
+}
+
+\subsection{2. Indicators --- World Bank}\label{2-indicators--world-bank}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+& \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Publisher & World Bank Open Data \\
+Endpoint & \texttt{https://api.worldbank.org/v2/country/all/indicator/\textless{}CODE\textgreater{}?format=json\&per\_page=400\&mrnev=1} \\
+Query semantics & \texttt{mrnev=1} = most recent non-null value per economy \\
+Licence & CC BY 4.0 \\
+Files & 29 \\
+Total size & 1,605,924 bytes \\
+\end{longtable}
+}
+
+Coverage below is NE countries with a non-null value, after the
+\texttt{KOS} → \texttt{XKX} override (i.e. what the app will actually show).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llrrrl@{}}
+\toprule\noalign{}
+Indicator & Description & Values & NE coverage & Latest year & SHA-256 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{AG.LND.TOTL.K2} & Land area (sq. km) & 261 & 169/177 & 2024 & \texttt{7df1b39aa49abb51…} \\
+\texttt{AG.SRF.TOTL.K2} & Surface area (sq. km) & 261 & 169/177 & 2024 & \texttt{d5f28e028000f60e…} \\
+\texttt{BX.KLT.DINV.WD.GD.ZS} & Foreign direct investment, net inflows (\% of GDP) & 248 & 167/177 & 2025 & \texttt{16e1955039b71b38…} \\
+\texttt{EG.ELC.ACCS.ZS} & Access to electricity (\% of population) & 261 & 170/177 & 2024 & \texttt{ffec90dd8f511556…} \\
+\texttt{EN.ATM.PM25.MC.M3} & PM2.5 air pollution, mean annual exposure (micrograms per cubic meter) & 245 & 168/177 & 2023 & \texttt{4020f13c664eadf8…} \\
+\texttt{EN.GHG.CO2.PC.CE.AR5} & Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita) & 248 & 165/177 & 2024 & \texttt{b5049e7c20ebbc42…} \\
+\texttt{GC.DOD.TOTL.GD.ZS} & Central government debt, total (\% of GDP) & 120 & 93/177 & 2024 & \texttt{dfa5b9daf8558eea…} \\
+\texttt{IT.NET.USER.ZS} & Individuals using the Internet (\% of population) & 242 & 170/177 & 2024 & \texttt{faf2cdbe2d1a9cd6…} \\
+\texttt{MS.MIL.XPND.GD.ZS} & Military expenditure (\% of GDP) & 210 & 160/177 & 2025 & \texttt{a2d9e077a60dcc59…} \\
+\texttt{NY.GDP.MKTP.CD} & GDP (current US\$) & 259 & 169/177 & 2025 & \texttt{16fd0193be54af91…} \\
+\texttt{NY.GDP.MKTP.PP.CD} & GDP, PPP (current international \$) & 248 & 167/177 & 2025 & \texttt{742acb7fea695f4a…} \\
+\texttt{NY.GDP.PCAP.CD} & GDP per capita (current US\$) & 259 & 169/177 & 2025 & \texttt{3361cac9ac8c0f13…} \\
+\texttt{NY.GDP.PCAP.PP.CD} & GDP per capita, PPP (current international \$) & 248 & 167/177 & 2025 & \texttt{e926971fe079444c…} \\
+\texttt{SE.XPD.TOTL.GD.ZS} & Government expenditure on education, total (\% of GDP) & 247 & 165/177 & 2023 & \texttt{5085c90f7a1c0f9b…} \\
+\texttt{SH.XPD.CHEX.GD.ZS} & Current health expenditure (\% of GDP) & 238 & 165/177 & 2023 & \texttt{69450185ad97e610…} \\
+\texttt{SI.POV.GINI} & Gini index & 171 & 154/177 & 2023 & \texttt{b13180436976ef4f…} \\
+\texttt{SL.TLF.CACT.ZS} & Labor force participation rate, total (\% of total population ages 15+) (modeled ILO estimate) & 232 & 168/177 & 2025 & \texttt{e93f2ba58716143b…} \\
+\texttt{SL.UEM.TOTL.ZS} & Unemployment, total (\% of total labor force) (modeled ILO estimate) & 232 & 168/177 & 2025 & \texttt{f4893c7f71ca792c…} \\
+\texttt{SP.DYN.CBRT.IN} & Birth rate, crude (per 1,000 people) & 262 & 170/177 & 2024 & \texttt{8bb542ecf67639d4…} \\
+\texttt{SP.DYN.CDRT.IN} & Death rate, crude (per 1,000 people) & 262 & 170/177 & 2024 & \texttt{238b5df397b0d430…} \\
+\texttt{SP.DYN.IMRT.IN} & Mortality rate, infant (per 1,000 live births) & 241 & 167/177 & 2024 & \texttt{26e746941826e136…} \\
+\texttt{SP.DYN.LE00.IN} & Life expectancy at birth, total (years) & 262 & 170/177 & 2024 & \texttt{919b3ad4ef4e547d…} \\
+\texttt{SP.DYN.TFRT.IN} & Fertility rate, total (births per woman) & 262 & 170/177 & 2024 & \texttt{7fedb84b3508065c…} \\
+\texttt{SP.POP.0014.TO.ZS} & Population ages 0-14 (\% of total population) & 262 & 170/177 & 2025 & \texttt{5e18a947cf03c9f8…} \\
+\texttt{SP.POP.65UP.TO.ZS} & Population ages 65 and above (\% of total population) & 262 & 170/177 & 2025 & \texttt{e32e487e84c59ec9…} \\
+\texttt{SP.POP.GROW} & Population growth (annual \%) & 262 & 170/177 & 2025 & \texttt{d0e762f482d7eb4c…} \\
+\texttt{SP.POP.TOTL.FE.ZS} & Population, female (\% of total population) & 262 & 170/177 & 2025 & \texttt{a740434ea32cbccf…} \\
+\texttt{SP.POP.TOTL} & Population, total & 262 & 170/177 & 2025 & \texttt{0ec9b9de4d08d163…} \\
+\texttt{SP.URB.TOTL.IN.ZS} & Urban population (\% of total population) & 262 & 170/177 & 2025 & \texttt{997e7dd2c71626d4…} \\
+\end{longtable}
+}
+
+Full SHA-256 values:
+
+\begin{verbatim}
+7df1b39aa49abb5172fea3d3e752a5b48adf5a49545654df82cd1e8d4741edc5  data/raw/wb_AG.LND.TOTL.K2.json
+d5f28e028000f60e0f742b61bc0742ea7437736f8e7ab0009d7e0f563ed1d11d  data/raw/wb_AG.SRF.TOTL.K2.json
+16e1955039b71b38fa4434570ba505d3dd6403b990c4186f24b61ca1499d0104  data/raw/wb_BX.KLT.DINV.WD.GD.ZS.json
+ffec90dd8f51155608d3a83d1ea054566a630942871fb48e811b69f85ec83ff0  data/raw/wb_EG.ELC.ACCS.ZS.json
+4020f13c664eadf8510041567dd0e41ffa74f440d66b68e15004174525c21313  data/raw/wb_EN.ATM.PM25.MC.M3.json
+b5049e7c20ebbc421695b4d7d58504ba6f0ecf31131749a09137edc109bbe3e4  data/raw/wb_EN.GHG.CO2.PC.CE.AR5.json
+dfa5b9daf8558eea139a381eec041421733517a7f40ff59ddd05e3272a94687d  data/raw/wb_GC.DOD.TOTL.GD.ZS.json
+faf2cdbe2d1a9cd666fa50fbd957be6c2df6e7926896f5efdc756ac0f3c56826  data/raw/wb_IT.NET.USER.ZS.json
+a2d9e077a60dcc5986b3c9e8b6cb54bd043ba8f6de963503cacedd78bede4a76  data/raw/wb_MS.MIL.XPND.GD.ZS.json
+16fd0193be54af9194d6a74db3a5bac8fd996bdb3721c2b314dda968a122ac5a  data/raw/wb_NY.GDP.MKTP.CD.json
+742acb7fea695f4a6d8175070d92c322d29b408f145dcc96203927df30fa4737  data/raw/wb_NY.GDP.MKTP.PP.CD.json
+3361cac9ac8c0f13822ce28a0c90c2fbe56158b34e24d49035b1108cdc16764c  data/raw/wb_NY.GDP.PCAP.CD.json
+e926971fe079444c341153c6a9cf997264dffe1a16f7acc0577874ecad6499a0  data/raw/wb_NY.GDP.PCAP.PP.CD.json
+5085c90f7a1c0f9bbdf49c77896896ab4516b71363b1726b40c939617f367775  data/raw/wb_SE.XPD.TOTL.GD.ZS.json
+69450185ad97e610f990f58d92b06950dd48e8aa396416835a637aacfe35443d  data/raw/wb_SH.XPD.CHEX.GD.ZS.json
+b13180436976ef4f2cbcc286716946e75f344059f5ee98638160a8bd34fc703b  data/raw/wb_SI.POV.GINI.json
+e93f2ba58716143b130f411d609cf3225244ab34f67e232a48b3f4695d4666d6  data/raw/wb_SL.TLF.CACT.ZS.json
+f4893c7f71ca792c88a8f5bf6c810d6d80d1af53062419070b08eb26aad82244  data/raw/wb_SL.UEM.TOTL.ZS.json
+8bb542ecf67639d49b1fad5aefc36dad66b1fab2569a803ab4c60c0756edf0d7  data/raw/wb_SP.DYN.CBRT.IN.json
+238b5df397b0d430d875575a1f77741e10706d0579a13b86521386ea01afce49  data/raw/wb_SP.DYN.CDRT.IN.json
+26e746941826e136c5973b518683e342377de89b869e7a9000adab182122e472  data/raw/wb_SP.DYN.IMRT.IN.json
+919b3ad4ef4e547dbd57a7a44a3dbd45d807de381d0a409338d058a977fd9840  data/raw/wb_SP.DYN.LE00.IN.json
+7fedb84b3508065c3785d45aa15098512cc6e0b38bb42ad16e247c44832a87ec  data/raw/wb_SP.DYN.TFRT.IN.json
+5e18a947cf03c9f807c2e33ec125cd102b37ced83b17149be3c96b91660a206d  data/raw/wb_SP.POP.0014.TO.ZS.json
+e32e487e84c59ec9cf908aa93ba5ccda15d4bffd65132f9e39e81d8274684d55  data/raw/wb_SP.POP.65UP.TO.ZS.json
+d0e762f482d7eb4cebdcf54e46fff653153c059c52ec3dffe1dbd5ea7e249fc7  data/raw/wb_SP.POP.GROW.json
+a740434ea32cbccfb03bf7f92274c03dd1a38c7f959cd35a8f564f4dd4e3bebe  data/raw/wb_SP.POP.TOTL.FE.ZS.json
+0ec9b9de4d08d163abd37dd353565a8c5a87c1abb47270b8889841e073018ab6  data/raw/wb_SP.POP.TOTL.json
+997e7dd2c71626d4c8c9d62c059a0ea940e088798a842ab0e506f53138415c7a  data/raw/wb_SP.URB.TOTL.IN.ZS.json
+6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f  data/raw/ne_110m_admin_0_countries.geojson
+\end{verbatim}
+
+\subsection{3. Join rules}\label{3-join-rules}
+
+\begin{verbatim}
+key = ISO_A3      if not in {"-99", ""}
+      ISO_A3_EH   else if valid
+      ADM0_A3     otherwise
+      KOS -> XKX  (World Bank code for Kosovo)
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{ISO\_A3\ ==\ -99} in this release: Norway, France, Northern Cyprus,
+  Somaliland, Kosovo. All resolved by the fallback.
+\item
+  Kosovo: \texttt{KOS} → World Bank \texttt{XKX} (present: population 1,576,876, 2025).
+\item
+  No World Bank series --- use NE \texttt{POP\_EST}/\texttt{GDP\_MD}, labelled as estimates:
+  \texttt{ATA} Antarctica, \texttt{ATF} French Southern and Antarctic Lands, \texttt{CYN} Northern
+  Cyprus, \texttt{ESH} Western Sahara, \texttt{FLK} Falkland Islands, \texttt{SOL} Somaliland,
+  \texttt{TWN} Taiwan. That is 7 of 177; the rest have at least one series.
+\item
+  Drop World Bank rows whose ISO3 is not a NE country (aggregates such as
+  \texttt{AFE}, \texttt{ARB}, \texttt{EAP}, and small economies absent from 110m).
+\item
+  Drop rows with \texttt{countryiso3code\ ==\ ""}.
+\item
+  Every value carries its observation year; the UI shows the year, never "now".
+\end{itemize}
+
+\subsection{4. Area caveat}\label{4-area-caveat}
+
+Natural Earth \texttt{admin\_0\_countries} attaches overseas territories to the
+sovereign (France includes French Guiana). World Bank \texttt{AG.LND.TOTL.K2} for
+France is metropolitan. The polygon area and the WB land area are therefore
+different quantities; label the former "polygon area".
+
+\subsection{5. Refresh commands}\label{5-refresh-commands}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl} \AttributeTok{{-}L} \StringTok{"https://raw.githubusercontent.com/nvkelso/natural{-}earth{-}vector/}\DataTypeTok{\textbackslash{}}
+\StringTok{f1890d9f152c896d250a77557a5751a93d494776/geojson/ne\_110m\_admin\_0\_countries.geojson"} \DataTypeTok{\textbackslash{}}
+     \AttributeTok{{-}o}\NormalTok{ data/raw/ne\_110m\_admin\_0\_countries.geojson}
+
+\ControlFlowTok{for}\NormalTok{ CODE }\KeywordTok{in}\NormalTok{ SP.POP.TOTL NY.GDP.MKTP.CD}\KeywordTok{;} \ControlFlowTok{do}
+  \ExtensionTok{curl} \AttributeTok{{-}L} \StringTok{"https://api.worldbank.org/v2/country/all/indicator/}\VariableTok{$\{CODE\}}\StringTok{?format=json\&per\_page=400\&mrnev=1"} \DataTypeTok{\textbackslash{}}
+       \AttributeTok{{-}o} \StringTok{"data/raw/wb\_}\VariableTok{$\{CODE\}}\StringTok{.json"}
+\ControlFlowTok{done}
+\end{Highlighting}
+\end{Shaded}
+
+Then update this file: sizes, SHA-256, \texttt{lastupdated}, and the tag commit.
+Re-run the CMake configure step afterwards: the build copies \texttt{data/raw/} and
+\texttt{assets/fonts/} into \texttt{\textless{}build\textgreater{}/assets/} at configure time, which is where
+\texttt{FileAssetReader} reads them from.
+
+\subsection{6. Font --- Inter}\label{6-font--inter}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+& \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Family & Inter (variable) \\
+Publisher & The Inter Project Authors (rsms/inter) \\
+Version & v4.0 \\
+Tag commit & \texttt{2ce9119398be143fa289c3e180824db1b7ed803e} \\
+URL & \texttt{https://raw.githubusercontent.com/rsms/inter/2ce9119398be143fa289c3e180824db1b7ed803e/docs/font-files/InterVariable.ttf} \\
+Licence & SIL Open Font License 1.1 (\texttt{assets/fonts/Inter-LICENSE.txt}) \\
+Size & 862,936 bytes \\
+SHA-256 & \texttt{746431e950fd28d29b0189d708d4a5852a8458edb3184387eadcee9e5e34676c} \\
+\end{longtable}
+}
+
+The app rasterizes glyph coverage at each UI size at startup with FreeType
+(\texttt{RasterFont}); no font atlas is stored on disk. The MSDF path was tried first
+and rejected: \texttt{MsdfFont::generate} produces channel-conflict wedges in the
+\texttt{t}/\texttt{i}/\texttt{r}/\texttt{G} cells of this variable font, which render as black blobs.
+
+\end{document}
