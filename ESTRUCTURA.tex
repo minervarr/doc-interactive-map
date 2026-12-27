@@ -10,7 +10,7 @@ Every project has three repositories (siblings, never nested):
 \item \code{test\_InteractiveMap}: the six probes/tests, the top-level build that compiles \code{src\_} and the Arch packaging (\code{packaging/arch/PKGBUILD});
 \item \code{doc\_InteractiveMap}: this documentation (manual in \code{docs/manual}, plan, provenance of the data, calibration SVG, verification screenshots).
 \end{itemize}
-Engines consumed (siblings for now, submodules later): \code{src\_VkCanvasLbLaw}, \code{src\_VulkanFontEngine}. No platform repository exists: the program is a Linux (Wayland) desktop application; \code{src\_linux\_InteractiveMap} will be created, containing \code{src\_InteractiveMap} as a submodule, when a public build is released (see \code{ESSENCE.tex} for what moves there).
+Engines consumed (siblings for now, submodules later): \code{src\_VulkanCanvas}, \code{src\_VulkanFontEngine}. No platform repository exists: the program is a Linux (Wayland) desktop application; \code{src\_linux\_InteractiveMap} will be created, containing \code{src\_InteractiveMap} as a submodule, when a public build is released (see \code{ESSENCE.tex} for what moves there).
 
 \medskip\noindent Pending conversions (proposal): \code{README.md}, \code{PLAN.md}, \code{docs/E2E.md}, \code{docs/MANIFEST.md}, \code{data/PROVENANCE.md} to \code{.tex}.
 \end{document}
