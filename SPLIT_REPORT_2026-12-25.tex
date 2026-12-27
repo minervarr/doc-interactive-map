@@ -1,0 +1,46 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{InteractiveMap: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION InteractiveMap -> src_InteractiveMap / doc_InteractiveMap / test_InteractiveMap   (2026-12-25)
+Origen: ~/code/minervarr/interactiveMap (HEAD cebe6bd, 77 ficheros versionados, sin submodulos), copiado sin build/.git a _scratch/orig_InteractiveMap. Original no tocado.
+Destino: ~/pkg_t30/split/minervarr/{src,doc,test}_InteractiveMap, git init -b main, 1 commit "initial import" cada uno (git_wrapper), sin remoto ni push.
+
+1. ARBOL Y CONTEOS (ficheros versionados)
+src_InteractiveMap (52): .gitignore, CMakeLists.txt, src/ (17 .cc/.hh), assets/fonts/{InterVariable.ttf,Inter-LICENSE.txt}, data/raw/ (30: geojson Natural Earth + 29 json World Bank, 2.4 MB, fijados; la app los lee en ejecucion), packaging/arch/PKGBUILD
+doc_InteractiveMap (19): README.md (con cabecera de equivalencias), PLAN.md, Equal-Earth-Outline.svg (4 MB, referencia de calibracion), data/PROVENANCE.md, docs/{E2E.md,MANIFEST.md,screenshot.png,verify/*.png (4),manual/ (main.tex, 5 capitulos, refs.bib, latexmkrc)}
+test_InteractiveMap (8): CMakeLists.txt (raiz, construye todo), .gitignore, tests/ (6 .cc)
+Cuentas: 77 originales = 51 (src, sin .gitignore) + 19 (doc) + 6 (test) + 1 .gitignore original reemplazado. Nuevos: CMake de test, 2 .gitignore. No se copio build/, build-release/ (140+21 MB), docs/manual/build/ (regenerable).
+
+2. DEPENDENCIAS
+El original no tenia submodulos: motores por variable con hermano. Solo cambia el defecto (override intacto): VK_CANVAS_DIR=../src_VkCanvasLbLaw, FONT_ENGINE_DIR=../src_VulkanFontEngine, VKC_DIR=../src_VkCompute (opcional, sin uso aqui). No usa archive_engine/audio_engine. tools/min_text_size no se usa. No se anade ningun submodulo (no hay gitlinks que fijar). Datos pesados: no hay teselas ni descargas; los datos fijados de data/raw van en src_ (requeridos en ejecucion) y la app nunca toca la red.
+
+3. EDICIONES EN src
+test_InteractiveMap: caches INTERACTIVEMAP_SRC_DIR (../src_InteractiveMap, FATAL_ERROR claro; probado con /nonexistent) e INTERACTIVEMAP_DOC_DIR (informativa). add_subdirectory(src); mismos nombres de target y test, mismos SKIP_RETURN_CODE 77/label gpu; CORE_TEST_GEOJSON apunta al geojson en src_.
+
+4. CTEST (Debug, Ninja, GPU Vulkan real, -j1, 3 corridas cada uno)
+Test                     baseline x3      reparto x3
+core_cpu_test            Passed           Passed
+m1_fill_probe            Passed           Passed
+m2_map_probe             Passed           Passed
+m3_interaction_probe     Passed           Passed
+m4_panel_probe           Passed           Passed
+text_probe               Passed           Passed
+                         6/6 x3           6/6 x3   (ninguno skipped, ninguno intermitente; 0 warnings en reparto)
+Baseline con VK_CANVAS_DIR/FONT_ENGINE_DIR/VKC_DIR apuntando a los originales ~/code/minervarr (solo lectura); reparto con los hermanos nuevos src_* (por defecto, sin -D). Logs en _scratch: base_IM_ctest.txt, split_IM_ctest.txt.
+
+5. DOCS: latexmk -lualatex del manual en copia privada: original rc 0 y doc_ rc 0, ambos generan main.pdf.
+
+7. NO COMPROBADO
+Android/Windows (no aplica), otras GPU (solo la de esta maquina), ejecucion interactiva de interactive_map (ventana Wayland; solo se compilo/enlazo), makepkg/PKGBUILD no ejecutado, resolucion desde GitHub (los motores se resolvieron como hermanos locales; el repo existe segun el encargo pero no se descargo).
+
+8. CAMBIOS EN ORIGINAL/CONSUMIDORES
+Original: sustituir por src_InteractiveMap, retirar tests/docs. Quien construya con checkouts Vk_Canvas_Lb_LAW/vulkan_font_engine/vk_compute debe pasar -D... o usar los hermanos src_*. PKGBUILD espera la fuente dos niveles sobre packaging/arch y los motores hermanos src_*. CI/tests: usar test_InteractiveMap.
+Decisiones a confirmar: PROVENANCE.md (atribucion de datos) en doc_ y no en src_ (ya no se instala en el paquete); Equal-Earth-Outline.svg en doc_; README.md/PLAN.md son markdown (no .tex) por ser originales; sin LICENSE.
+
+\end{Verbatim}
+\end{document}
